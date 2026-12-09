@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>טריוויה בזק</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1036;--bg2:#2a1a52;--ink:#fff;--dim:#c9bfe6;--card:#fff;--cardink:#1b1036;--gold:#ffc83d;--ok:#22c58b;--bad:#ff5468;--t0:#ff7a1a;--t1:#00a89d;--t2:#d6127e;--t3:#3d5afe}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#3b2470 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+#app{min-height:100%;display:flex;flex-direction:column;max-width:1100px;margin:0 auto;padding:16px max(16px,3vw) 24px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{font:28px/1.05 'Secular One',Rubik,sans-serif;display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:30px;fill:var(--gold)}
+.sp{flex:1}
+.pill{background:var(--bg2);border-radius:99px;padding:6px 14px;color:var(--dim);white-space:nowrap}
+.pill b{color:var(--ink)}
+.btn{border:0;border-radius:14px;min-height:48px;padding:10px 22px;cursor:pointer;font-weight:700;background:var(--gold);color:#2a1600;box-shadow:0 5px 0 #b8861a;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8861a}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:var(--bg2);color:var(--ink);box-shadow:0 5px 0 #120a26}
+.btn.sm{min-height:40px;padding:6px 14px;font-weight:500}
+.btn.wide{width:100%}
+.btn:focus-visible,.tile:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:'Secular One',Rubik,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(22px,4vw,34px)}
+.muted{color:var(--dim)}
+.panel{background:var(--bg2);border-radius:22px;padding:22px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.in{flex:1;min-height:52px;border-radius:12px;border:2px solid #4b3a7a;background:#140b2b;color:#fff;padding:8px 14px;font-size:18px;width:100%}
+.center{flex:1;display:grid;place-items:center;text-align:center}
+.center>div{display:grid;gap:18px;justify-items:center;max-width:640px;width:100%}
+.big{font:clamp(44px,10vw,88px)/1 'Secular One',sans-serif;overflow-wrap:anywhere}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+/* landing */
+.choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%}
+.choice{border:0;border-radius:22px;padding:28px 20px;color:#fff;cursor:pointer;display:grid;gap:10px;justify-items:center;font-weight:700;font-size:22px;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.choice svg{width:72px;height:72px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.choice small{font-weight:400;font-size:15px;opacity:.9}
+/* host lobby */
+.hl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.code{font:clamp(54px,9vw,96px)/1 'Secular One',sans-serif;letter-spacing:.08em;color:var(--gold);direction:ltr}
+.url{direction:ltr;overflow-wrap:anywhere;color:#fff;font-weight:500}
+#qr{background:#fff;padding:12px;border-radius:16px;width:max-content;justify-self:center}
+#qr img,#qr canvas{display:block;width:200px;height:200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:flex;align-items:center;gap:6px;background:#fff;color:var(--cardink);border-radius:99px;padding:6px 14px;font-weight:700}
+.chip.off{opacity:.45}
+.chip button{border:0;background:#eee;border-radius:50%;width:26px;height:26px;cursor:pointer;margin-inline-end:-6px}
+/* board */
+.board{flex:1;display:grid;grid-template-rows:auto auto 1fr auto;gap:16px}
+.qcard{background:var(--card);color:var(--cardink);border-radius:22px;padding:clamp(18px,3vw,32px);display:flex;align-items:center;gap:18px;box-shadow:0 10px 0 #0e0720}
+.qcard h2{flex:1;font-size:clamp(22px,3.6vw,38px)}
+.ring{flex:none;width:clamp(64px,10vw,96px);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:clamp(24px,4vw,36px) 'Secular One',sans-serif}
+.bar{height:10px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-height:220px}
+.tile{border:0;border-radius:18px;color:#fff;display:flex;align-items:center;gap:14px;padding:16px 18px;text-align:start;font-size:clamp(17px,2.4vw,26px);font-weight:700;box-shadow:0 7px 0 rgba(0,0,0,.35);transition:transform .08s,opacity .3s}
+button.tile{cursor:pointer}
+button.tile:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.tile svg{flex:none;width:clamp(30px,4vw,46px);height:clamp(30px,4vw,46px);fill:#fff}
+.t0{background:var(--t0)}.t1{background:var(--t1)}.t2{background:var(--t2)}.t3{background:var(--t3)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cnt{font:28px 'Secular One',sans-serif}
+/* phone */
+.phone .tiles{flex:1;min-height:0;gap:12px}
+.phone .tile{flex-direction:column;justify-content:center;text-align:center;gap:8px;font-size:18px;padding:12px 8px}
+.phone .tile svg{width:56px;height:56px}
+.pbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.badge{width:120px;height:120px;border-radius:50%;display:grid;place-items:center}
+.badge svg{width:64px;height:64px;fill:#fff}
+/* lists */
+.board-list{width:100%;display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--bg2);border-radius:14px;padding:10px 16px;text-align:start;font-weight:500}
+.rk b{font:22px 'Secular One',sans-serif}
+.rk .pts{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk .d{color:var(--ok);white-space:nowrap;font-size:14px}
+.rk.me{background:#fff;color:var(--cardink)}
+.dist{width:100%;display:grid;gap:8px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 2.5em;gap:10px;align-items:center}
+.dbar{border-radius:10px;padding:8px 12px;color:#fff;font-weight:700;text-align:start;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.dbar svg{width:20px;height:20px;fill:#fff;flex:none}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%}
+.pod{flex:1;max-width:170px;display:grid;gap:6px;justify-items:center}
+.pod .blk{width:100%;border-radius:14px 14px 0 0;display:grid;place-items:start center;padding-top:10px;font:34px 'Secular One',sans-serif;color:#2a1600}
+.pod .nm{font-weight:700;overflow-wrap:anywhere}
+/* editor */
+.ed{display:grid;gap:14px}
+.qe{background:var(--bg2);border-radius:18px;padding:16px;display:grid;gap:10px}
+.qe .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qe .hd b{font:20px 'Secular One',sans-serif}
+.qe .hd .in{min-height:44px;font-size:16px;flex:1 1 220px;width:auto}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ans label{display:flex;align-items:center;gap:8px;border-radius:12px;padding:4px 10px 4px 4px}
+.ans input[type=text]{flex:1;min-height:44px;border:0;border-radius:9px;padding:6px 10px;font-size:16px}
+.ans input[type=radio]{width:22px;height:22px;accent-color:#fff;flex:none}
+.ans svg{width:22px;height:22px;fill:#fff;flex:none}
+select.in{flex:none!important;width:auto}
+textarea.in{min-height:140px;direction:ltr;font:13px/1.4 ui-monospace,monospace}
+details summary{cursor:pointer;color:var(--dim);padding:8px 0}
+.note{font-size:14px;color:var(--dim)}
+.err{color:#ffb3bd;min-height:1.5em}
+@media(max-width:760px){.hl{grid-template-columns:minmax(0,1fr)}.choose{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tiles{gap:10px}.board .tile{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 8px}.ans{grid-template-columns:minmax(0,1fr)}.qcard{padding:16px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><p class="muted">טוען…</p></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const SH=['M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z','M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z','M13 2L4 14h7l-1 8 9-12h-7z','M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z'];
+const ico=i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SH[i]}"/></svg>`;
+const OK='<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+const NO='<svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>';
+const SAMPLE=[
+{q:'מהי עיר הבירה של אוסטרליה?',a:['סידני','קנברה','מלבורן','פרת׳'],c:1,t:20},
+{q:'כמה רגליים יש לעכביש?',a:['6','8','10','12'],c:1,t:15},
+{q:'איזה כוכב לכת הוא הגדול ביותר במערכת השמש?',a:['שבתאי','נפטון','צדק','אורנוס'],c:2,t:20},
+{q:'מי צייר את ״המונה ליזה״?',a:['מיכלאנג׳לו','רפאל','ון גוך','לאונרדו דה וינצ׳י'],c:3,t:20},
+{q:'מה הנוסחה הכימית של מים?',a:['H₂O','CO₂','O₂','NaCl'],c:0,t:15},
+{q:'כמה דקות יש ביממה?',a:['1,440','1,240','2,400','3,600'],c:0,t:25},
+{q:'איזה בעל חיים הוא היונק הגדול בעולם?',a:['פיל אפריקני','לווייתן כחול','ג׳ירפה','כריש לווייתני'],c:1,t:20},
+{q:'באיזו יבשת נמצא מדבר סהרה?',a:['אסיה','אפריקה','אוסטרליה','דרום אמריקה'],c:1,t:15}];
+const PREFIX='btz-trivia-';
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('he-IL');
+const $=id=>document.getElementById(id);
+const app=$('app');
+let ac=null;
+function beep(f,d,type){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const win=()=>{beep(660,.15);setTimeout(()=>beep(880,.25),120)};
+const lose=()=>beep(180,.35,'sawtooth');
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const top=extra=>`<div class="top"><div class="brand">${ico(2)}טריוויה בזק</div><div class="sp"></div>${extra||''}</div>`;
+const noPeer=()=>{if(window.Peer)return false;app.innerHTML=top()+`<div class="center"><div><h2>לא הצלחנו לטעון את רכיב החיבור</h2><p class="muted">בדקו שיש חיבור לאינטרנט ורעננו את הדף.</p></div></div>`;return true};
+
+/* ============ landing ============ */
+function landing(){
+  app.innerHTML=top()+`<div class="center"><div>
+    <h1>מתחילים לשחק</h1>
+    <p class="muted">המנחה פותח משחק על מחשב או מסך גדול. כל שחקן מצטרף מהטלפון שלו עם קוד המשחק.</p>
+    <div class="choose">
+      <button class="choice t3" id="asHost"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="34" rx="4"/><path d="M24 54h16M32 44v10"/></svg>אני המנחה<small>פתיחת משחק על המסך הגדול</small></button>
+      <button class="choice t2" id="asPlayer"><svg viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="5"/><path d="M28 50h8"/></svg>אני שחקן<small>הצטרפות מהטלפון עם קוד</small></button>
+    </div></div></div>`;
+  $('asHost').onclick=host;$('asPlayer').onclick=()=>join('');
+}
+
+/* ============ HOST ============ */
+let quiz=load('trivia-q-v1',null)||JSON.parse(JSON.stringify(SAMPLE));
+const valid=()=>quiz.filter(q=>q.q.trim()&&q.a.filter(x=>x.trim()).length>=2&&q.a[q.c]&&q.a[q.c].trim());
+let H=null;
+
+function host(){
+  if(noPeer())return;
+  const code=String(Math.floor(100000+Math.random()*900000));
+  H={code,peer:null,P:new Map(),phase:'lobby',qs:[],qi:0,t0:0,T:0,timer:null,ready:false};
+  app.innerHTML=top()+`<div class="center"><div><h2>פותחים משחק…</h2><p class="muted">מתחברים לשירות החיבור</p></div></div>`;
+  const peer=new Peer(PREFIX+code);H.peer=peer;
+  peer.on('open',()=>{H.ready=true;hostLobby()});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();return host()}if(!H.ready){app.innerHTML=top()+`<div class="center"><div><h2>החיבור נכשל</h2><p class="muted">${esc(e.type||'שגיאה')}</p><button class="btn" id="re">נסו שוב</button></div></div>`;$('re').onclick=host}});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('connection',conn=>{
+    conn.on('data',d=>onMsg(conn,d));
+    conn.on('close',()=>{for(const p of H.P.values())if(p.conn===conn){p.conn=null}refresh()});
+  });
+}
+const joinUrl=()=>location.origin+location.pathname+'?code='+H.code;
+const online=()=>[...H.P.values()].filter(p=>p.conn&&p.conn.open);
+function send(p,m){try{p.conn&&p.conn.open&&p.conn.send(m)}catch(e){}}
+
+function onMsg(conn,d){
+  if(!d||typeof d!=='object')return;
+  if(d.t==='join'){
+    const name=String(d.name||'').replace(/\s+/g,' ').trim().slice(0,16);
+    if(!name)return;
+    let p=H.P.get(name);
+    if(p&&p.conn&&p.conn.open&&p.conn!==conn&&p.key!==d.key){conn.send({t:'err',m:'השם הזה כבר תפוס. בחרו שם אחר.'});return}
+    if(!p){if(H.P.size>=60){conn.send({t:'err',m:'המשחק מלא'});return}p={name,score:0,streak:0,last:0,ans:null,at:0};H.P.set(name,p)}
+    p.conn=conn;p.key=d.key;conn.pname=name;
+    sendState(p);refresh();
+  }else if(d.t==='ans'){
+    const p=H.P.get(conn.pname);if(!p||H.phase!=='q'||p.ans!==null||d.qi!==H.qi)return;
+    const i=+d.i,q=H.qs[H.qi];if(!(i>=0&&i<4&&q.a[i]&&q.a[i].trim()))return;
+    const left=Math.max(0,H.T-(performance.now()-H.t0));
+    p.ans=i;p.at=left;
+    send(p,{t:'s',ph:'wait',qi:H.qi});
+    refresh();
+    if(online().every(x=>x.ans!==null))endQ();
+  }
+}
+function ranked(){return [...H.P.values()].sort((a,b)=>b.score-a.score)}
+function sendState(p){
+  const q=H.qs[H.qi];
+  if(H.phase==='lobby')send(p,{t:'s',ph:'lobby',name:p.name});
+  else if(H.phase==='q'){
+    if(p.ans!==null)send(p,{t:'s',ph:'wait',qi:H.qi,name:p.name});
+    else send(p,{t:'s',ph:'q',qi:H.qi,n:H.qs.length,q:q.q,a:q.a,left:Math.max(0,H.T-(performance.now()-H.t0)),name:p.name});
+  }else if(H.phase==='reveal'||H.phase==='end'){
+    const r=ranked(),rank=r.indexOf(p)+1;
+    send(p,{t:'s',ph:H.phase,ok:p.ans===q.c,none:p.ans===null,pts:p.last,score:p.score,streak:p.streak,rank,of:r.length,correct:q.a[q.c],name:p.name,last:H.qi===H.qs.length-1});
+  }
+}
+function refresh(){
+  if(H.phase==='lobby')hostLobby();
+  else if(H.phase==='q'){const c=$('cnt');if(c)c.textContent=`${[...H.P.values()].filter(p=>p.ans!==null).length} / ${online().length}`}
+}
+
+function hostLobby(){
+  const ps=[...H.P.values()],n=valid().length,url=joinUrl(),httpOk=/^https?:/.test(location.protocol);
+  app.innerHTML=top(`<span class="pill"><b>${n}</b> שאלות</span><button class="btn ghost sm" id="edit">עריכת שאלות</button>`)+`
+  <div class="hl">
+    <div class="panel" style="display:grid;gap:14px">
+      <p class="muted" style="margin:0">היכנסו מהטלפון לכתובת:</p>
+      <div class="url">${esc(httpOk?location.host+location.pathname:'(פתחו את הדף מאתר כדי לקבל כתובת)')}</div>
+      <p class="muted" style="margin:0">והקלידו את קוד המשחק:</p>
+      <div class="code">${H.code}</div>
+      ${httpOk&&window.QRCode?'<p class="muted" style="margin:0">או סרקו:</p><div id="qr"></div>':''}
+    </div>
+    <div class="panel">
+      <h2>${ps.length?`${ps.length} שחקנים בפנים`:'מחכים לשחקנים…'}</h2>
+      <div class="chips">${ps.map(p=>`<span class="chip${p.conn&&p.conn.open?'':' off'}">${esc(p.name)}<button data-kick="${esc(p.name)}" aria-label="הוצאת ${esc(p.name)}">✕</button></span>`).join('')||'<span class="muted">השמות יופיעו כאן כשמישהו מצטרף</span>'}</div>
+      <button class="btn wide" id="go" ${online().length&&n?'':'disabled'}>התחילו את המשחק</button>
+      <p class="note">תשובה נכונה שווה עד 1,000 נקודות לפי מהירות, ועוד 100 לכל תשובה ברצף.</p>
+    </div>
+  </div>`;
+  if(httpOk&&window.QRCode)new QRCode($('qr'),{text:url,width:200,height:200,colorDark:'#1b1036',colorLight:'#ffffff'});
+  $('edit').onclick=editor;
+  $('go').onclick=startGame;
+  app.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{const p=H.P.get(b.dataset.kick);if(p){send(p,{t:'err',m:'המנחה הוציא אותך מהמשחק'});try{p.conn&&p.conn.close()}catch(e){}H.P.delete(b.dataset.kick)}hostLobby()});
+}
+
+function startGame(){
+  H.qs=valid();if(!H.qs.length)return;
+  for(const[k,p]of H.P){if(!(p.conn&&p.conn.open))H.P.delete(k);else Object.assign(p,{score:0,streak:0,last:0,ans:null})}
+  H.qi=0;beep(520,.12);askQ();
+}
+const hostHead=()=>top(`<span class="pill">שאלה <b>${H.qi+1}</b> מתוך ${H.qs.length}</span><span class="pill">קוד <b>${H.code}</b></span>`);
+
+function askQ(){
+  const q=H.qs[H.qi];H.phase='q';H.T=(q.t||20)*1000;H.t0=performance.now();
+  for(const p of H.P.values()){p.ans=null;p.last=0}
+  app.innerHTML=hostHead()+`<div class="board">
+    <div class="qcard"><h2>${esc(q.q)}</h2><div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="arc" cx="22" cy="22" r="18" fill="none" stroke="var(--t2)" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1"/></svg><span id="sec">${q.t||20}</span></div></div>
+    <div class="bar"><i id="bar" style="width:100%"></i></div>
+    <div class="tiles">${q.a.map((x,i)=>x.trim()?`<div class="tile t${i}">${ico(i)}<span>${esc(x)}</span></div>`:'').join('')}</div>
+    <div class="foot"><span class="muted">ענו: <span class="cnt" id="cnt">0 / ${online().length}</span></span><button class="btn ghost sm" id="skip">סיום השאלה עכשיו</button></div>
+  </div>`;
+  $('skip').onclick=endQ;
+  for(const p of H.P.values())sendState(p);
+  const arc=$('arc'),sec=$('sec'),bar=$('bar');let lastS=-1;
+  clearInterval(H.timer);
+  H.timer=setInterval(()=>{const left=H.T-(performance.now()-H.t0),f=Math.max(0,left/H.T);arc.style.strokeDashoffset=(113.1*(1-f)).toFixed(1);bar.style.width=(f*100)+'%';const s=Math.ceil(left/1000);if(s!==lastS){lastS=s;sec.textContent=Math.max(0,s);if(s<=5&&s>0)beep(440,.06,'square')}if(left<=0)endQ()},100);
+}
+
+function endQ(){
+  if(H.phase!=='q')return;clearInterval(H.timer);H.phase='reveal';
+  const q=H.qs[H.qi];
+  for(const p of H.P.values()){
+    if(p.ans===q.c){p.streak++;p.last=Math.round(500+500*p.at/H.T)+(p.streak-1)*100;p.score+=p.last}
+    else{p.streak=0;p.last=0}
+  }
+  win();
+  const last=H.qi===H.qs.length-1;
+  if(last)H.phase='end';
+  for(const p of H.P.values())sendState(p);
+  const counts=q.a.map((_,i)=>[...H.P.values()].filter(p=>p.ans===i).length),max=Math.max(1,...counts);
+  app.innerHTML=hostHead()+`<div class="center"><div>
+    <h2>${esc(q.q)}</h2>
+    <div class="dist">${q.a.map((x,i)=>x.trim()?`<div class="drow"><div class="dbar t${i}" style="width:${Math.max(22,counts[i]/max*100)}%;${i===q.c?'outline:4px solid #fff':'opacity:.5'}">${ico(i)}<span>${esc(x)}</span>${i===q.c?' ✓':''}</div><b>${counts[i]}</b></div>`:'').join('')}</div>
+    <h2 style="margin-top:8px">טבלת המובילים</h2>
+    <div class="board-list">${ranked().slice(0,5).map((p,k)=>`<div class="rk${k===0?' me':''}"><b>${k+1}</b><span>${esc(p.name)}</span><span class="d">${p.last?'+'+fmt(p.last):''}</span><span class="pts">${fmt(p.score)}</span></div>`).join('')}</div>
+    <button class="btn" id="nx">${last?'לטקס הניצחון':'לשאלה הבאה'}</button>
+  </div></div>`;
+  $('nx').onclick=()=>{if(last)return podium();H.qi++;askQ()};
+  $('nx').focus();
+}
+
+function podium(){
+  const r=ranked();win();setTimeout(win,300);
+  const spot=(k,h,c)=>r[k]?`<div class="pod"><div class="nm">${esc(r[k].name)}</div><div class="muted">${fmt(r[k].score)}</div><div class="blk" style="height:${h}px;background:${c}">${k+1}</div></div>`:'';
+  app.innerHTML=top(`<span class="pill">קוד <b>${H.code}</b></span>`)+`<div class="center"><div class="pop">
+    <h1>${r.length?'המנצח/ת: '+esc(r[0].name):'המשחק נגמר'}</h1>
+    <div class="podium">${spot(1,110,'#d9dde8')}${spot(0,160,'var(--gold)')}${spot(2,80,'#e8a56a')}</div>
+    ${r.length>3?`<div class="board-list">${r.slice(3,10).map((x,k)=>`<div class="rk"><b>${k+4}</b><span>${esc(x.name)}</span><span></span><span class="pts">${fmt(x.score)}</span></div>`).join('')}</div>`:''}
+    <button class="btn" id="again">משחק חדש עם אותם שחקנים</button>
+  </div></div>`;
+  $('again').onclick=()=>{H.phase='lobby';for(const p of H.P.values())sendState(p);hostLobby()};
+}
+
+function editor(){
+  app.innerHTML=top(`<button class="btn" id="back">שמירה וחזרה</button>`)+`
+  <h1 style="margin-bottom:6px">עריכת שאלות</h1><p class="note">השינויים נשמרים אוטומטית בדפדפן הזה. סמנו את העיגול ליד התשובה הנכונה. תשובה ריקה לא תוצג. השחקנים נשארים מחוברים בזמן העריכה.</p>
+  <div class="ed" id="ed">${quiz.map((q,n)=>`<div class="qe" data-n="${n}">
+    <div class="hd"><b>${n+1}</b><input class="in" data-f="q" value="${esc(q.q)}" placeholder="נוסח השאלה" aria-label="שאלה ${n+1}">
+    <select class="in" data-f="t" aria-label="זמן">${[10,15,20,25,30,45,60].map(s=>`<option value="${s}"${s==(q.t||20)?' selected':''}>${s} שנ׳</option>`).join('')}</select>
+    <button class="btn ghost sm" data-del>מחיקה</button></div>
+    <div class="ans">${[0,1,2,3].map(i=>`<label class="t${i}"><input type="radio" name="c${n}" value="${i}"${q.c===i?' checked':''} aria-label="תשובה נכונה">${ico(i)}<input type="text" data-a="${i}" value="${esc(q.a[i]||'')}" placeholder="תשובה ${i+1}"></label>`).join('')}</div>
+  </div>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="addq">+ שאלה חדשה</button><button class="btn ghost" id="reset">שחזור שאלות הדוגמה</button></div>
+  <details style="margin-top:14px"><summary>ייבוא וייצוא (JSON)</summary>
+    <textarea class="in" id="json" spellcheck="false">${esc(JSON.stringify(quiz))}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="copy">העתקה</button><button class="btn ghost sm" id="imp">ייבוא מהתיבה</button><span class="note" id="msg" aria-live="polite"></span></div>
+  </details>`;
+  const ed=$('ed'),msg=t=>$('msg').textContent=t;
+  const sync=()=>{save('trivia-q-v1',quiz);$('json').value=JSON.stringify(quiz)};
+  ed.oninput=ed.onchange=e=>{const box=e.target.closest('.qe');if(!box)return;const q=quiz[+box.dataset.n],t=e.target;
+    if(t.dataset.f==='q')q.q=t.value;else if(t.dataset.f==='t')q.t=+t.value;else if(t.dataset.a!=null)q.a[+t.dataset.a]=t.value;else if(t.type==='radio')q.c=+t.value;sync()};
+  ed.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{quiz.splice(+b.closest('.qe').dataset.n,1);save('trivia-q-v1',quiz);editor()});
+  $('addq').onclick=()=>{quiz.push({q:'',a:['','','',''],c:0,t:20});save('trivia-q-v1',quiz);editor();const all=document.querySelectorAll('[data-f=q]');all[all.length-1]?.focus()};
+  $('reset').onclick=()=>{quiz=JSON.parse(JSON.stringify(SAMPLE));save('trivia-q-v1',quiz);editor()};
+  $('back').onclick=hostLobby;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('json').value);msg('הועתק')}catch(e){$('json').select();msg('סמנו והעתיקו ידנית')}};
+  $('imp').onclick=()=>{try{const v=JSON.parse($('json').value);if(!Array.isArray(v))throw 0;quiz=v.map(q=>({q:String(q.q||''),a:[0,1,2,3].map(i=>String((q.a||[])[i]||'')),c:Math.min(3,Math.max(0,+q.c||0)),t:+q.t||20}));save('trivia-q-v1',quiz);editor()}catch(e){msg('הטקסט אינו JSON תקין של שאלות')}};
+}
+
+/* ============ PLAYER ============ */
+let C=null;
+function join(code,err){
+  if(noPeer())return;
+  const nm=load('trivia-name','');
+  app.innerHTML=top()+`<div class="center"><div style="max-width:420px">
+    <h1>הצטרפות למשחק</h1>
+    <form id="jf" class="panel" style="display:grid;gap:12px;width:100%;text-align:start">
+      <label for="jc">קוד משחק</label><input class="in" id="jc" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(code||'')}" style="direction:ltr;text-align:center;font-size:26px;letter-spacing:.2em" required>
+      <label for="jn">הכינוי שלך</label><input class="in" id="jn" maxlength="16" autocomplete="nickname" value="${esc(nm)}" required>
+      <p class="err" id="jerr">${esc(err||'')}</p>
+      <button class="btn wide" type="submit" id="jb">כניסה</button>
+    </form></div></div>`;
+  (code?$('jn'):$('jc')).focus();
+  $('jf').onsubmit=e=>{e.preventDefault();const c=$('jc').value.replace(/\D/g,''),n=$('jn').value.trim();if(c.length!==6){$('jerr').textContent='הקוד צריך להיות 6 ספרות';return}if(!n)return;save('trivia-name',n);connect(c,n)};
+}
+function connect(code,name){
+  $('jb').disabled=true;$('jb').textContent='מתחברים…';
+  if(C&&C.peer)try{C.peer.destroy()}catch(e){}
+  let key=load('trivia-key','');if(!key){key=Math.random().toString(36).slice(2);save('trivia-key',key)}
+  C={code,name,key,peer:new Peer(),conn:null,st:null,timer:null,picked:null,gotState:false};
+  const fail=m=>{if(C.gotState)return showLost();join(code,m)};
+  const to=setTimeout(()=>fail('לא נמצא משחק עם הקוד הזה. בדקו את הקוד ושהמנחה עדיין במסך הפתיחה.'),12000);
+  C.peer.on('error',e=>{clearTimeout(to);fail(e.type==='peer-unavailable'?'לא נמצא משחק עם הקוד הזה.':'בעיית חיבור, נסו שוב.')});
+  C.peer.on('open',()=>{
+    const conn=C.peer.connect(PREFIX+code,{reliable:true});C.conn=conn;
+    conn.on('open',()=>{clearTimeout(to);conn.send({t:'join',name,key})});
+    conn.on('data',d=>{if(!d||typeof d!=='object')return;if(d.t==='err'){clearTimeout(to);C.gotState=false;try{C.peer.destroy()}catch(e){}return join(code,String(d.m||''))}if(d.t==='s'){C.gotState=true;C.st=d;phone()}});
+    conn.on('close',()=>{if(C.gotState)showLost()});
+  });
+}
+function showLost(){
+  clearInterval(C.timer);
+  app.innerHTML=top()+`<div class="center"><div><h2>החיבור למשחק נותק</h2><p class="muted">אם המשחק עדיין פתוח אצל המנחה, אפשר לחזור עם אותו כינוי ולשמור על הנקודות.</p><button class="btn" id="rc">התחברות מחדש</button></div></div>`;
+  $('rc').onclick=()=>{join(C.code);$('jf').requestSubmit()};
+}
+const pbar=s=>`<div class="pbar"><span class="pill"><b>${esc(s.name||C.name)}</b></span>${s.n?`<span class="pill">שאלה <b>${s.qi+1}</b>/${s.n}</span>`:''}</div>`;
+function phone(){
+  const s=C.st;clearInterval(C.timer);
+  if(s.ph==='lobby'){
+    app.innerHTML=pbar(s)+`<div class="center"><div class="pop"><div class="badge" style="background:var(--ok)">${OK}</div><h1>נכנסת!</h1><p class="muted">רואים את השם שלך על המסך? מחכים שהמנחה יתחיל.</p></div></div>`;
+  }else if(s.ph==='q'){
+    if(C.picked&&C.picked.qi===s.qi)return;
+    buzz(60);
+    const end=performance.now()+s.left;
+    app.innerHTML=`<div class="phone" style="display:flex;flex-direction:column;flex:1">${pbar(s)}
+      <p style="margin:0 0 10px;font-weight:700;font-size:18px">${esc(s.q)}</p>
+      <div class="bar" style="margin-bottom:12px"><i id="pb" style="width:100%"></i></div>
+      <div class="tiles">${s.a.map((x,i)=>String(x).trim()?`<button class="tile t${i}" data-i="${i}">${ico(i)}<span>${esc(x)}</span></button>`:'').join('')}</div></div>`;
+    app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{C.picked={qi:s.qi,i:+b.dataset.i};try{C.conn.send({t:'ans',qi:s.qi,i:+b.dataset.i})}catch(e){}buzz(30);waitScreen(+b.dataset.i)});
+    const pb=$('pb');C.timer=setInterval(()=>{const l=Math.max(0,end-performance.now());pb.style.width=(l/s.left*100)+'%';if(l<=0){clearInterval(C.timer);waitScreen(-1)}},150);
+  }else if(s.ph==='wait'){
+    waitScreen(C.picked&&C.picked.qi===s.qi?C.picked.i:-1);
+  }else if(s.ph==='reveal'||s.ph==='end'){
+    C.picked=null;
+    s.ok?(win(),buzz([60,40,60])):(lose(),buzz(300));
+    const head=s.ph==='end'?`<p class="muted">המשחק נגמר</p><div class="big" style="color:var(--gold)">מקום ${fmt(s.rank)}</div><p>מתוך ${fmt(s.of)} שחקנים · ${fmt(s.score)} נקודות</p>`:'';
+    app.innerHTML=pbar(s)+`<div class="center"><div class="pop">
+      ${head}
+      <div class="badge" style="background:var(--${s.ok?'ok':'bad'})">${s.ok?OK:NO}</div>
+      <h1>${s.ok?'נכון!':s.none?'לא הספקת לענות':'לא נכון'}</h1>
+      ${s.ok?`<div class="big" style="color:var(--gold)">+${fmt(s.pts)}</div>${s.streak>1?`<p>רצף של ${fmt(s.streak)} 🔥</p>`:''}`:`<p class="muted">התשובה הנכונה: <b style="color:#fff">${esc(s.correct)}</b></p>`}
+      ${s.ph==='end'?'':`<p class="muted">מקום ${fmt(s.rank)} מתוך ${fmt(s.of)} · ${fmt(s.score)} נקודות</p>`}
+    </div></div>`;
+  }
+}
+function waitScreen(i){
+  clearInterval(C.timer);
+  app.innerHTML=pbar(C.st)+`<div class="center"><div class="pop">${i>=0?`<div class="tile t${i}" style="width:120px;height:120px;justify-content:center;border-radius:28px">${ico(i)}</div><h2>התשובה נקלטה</h2>`:'<h2>הזמן נגמר</h2>'}<p class="muted">מחכים לשאר השחקנים…</p></div></div>`;
+}
+
+const qp=new URLSearchParams(location.search).get('code');
+qp?join(qp.replace(/\D/g,'').slice(0,6)):landing();
+}
+</script>
+</body>
+</html>
